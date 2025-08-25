@@ -19,6 +19,32 @@ $(function(){
 });
 	
 		
+// Handle account card clicks on dashboard
+$('.card.account').on('click', function(e) {
+  // Prevent button clicks from triggering card click
+  if ($(e.target).closest('button').length) {
+    return;
+  }
+
+  // Get account name from clicked card (remove color indicator)
+  var accountNameElement = $(this).find('.account_name');
+  var accountText = accountNameElement.text().trim();
+
+  // Navigate to accounts page with selected account
+  window.location.href = 'dashboard_accounts.html?account=' + encodeURIComponent(accountText);
+});
+
+// Load selected account name on accounts page
+if (window.location.pathname.includes('dashboard_accounts.html')) {
+  var urlParams = new URLSearchParams(window.location.search);
+  var selectedAccount = urlParams.get('account');
+
+  if (selectedAccount) {
+    // Update the account search input with selected account name
+    $('.account_search input[type="search"]').attr('placeholder', selectedAccount).val('');
+  }
+}
+
 }); //-----------------------end code document ready--------------------------//
 
 
@@ -103,7 +129,3 @@ $(function(){
         isDragMode = false;
       });
     });
- 
-
-
-
