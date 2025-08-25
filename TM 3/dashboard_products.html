@@ -1,0 +1,637 @@
+<!doctype html>
+<html>	
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Dashboard | Products</title>
+	<link rel="stylesheet" href="css/core.css">
+	<link rel="stylesheet" href="css/layout.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+	<script src="js/javascript.js"></script>
+	
+	<style>
+		
+		
+	/* ---------------------------------------------Product Card*/
+
+	span.card.product{
+	flex-direction: column;
+	gap:12px;
+	}		
+		
+	#ProductGrid{
+	display: grid;
+	flex-grow: 1;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+	}
+		
+	#RecommendedProductGrid{
+	display: grid;
+	flex-grow: 1;
+	gap: 16px;
+	grid-template-columns: auto auto auto;
+	}
+		
+	#RecommendedProductGrid .card.product{
+	box-shadow: none;
+	background-color: var(--platform_gray_25);
+	}
+		
+	.card.product:hover{
+	box-shadow: var(--elevation_3)!important;
+	cursor: pointer;
+	transform: translateY(-4px);
+	}
+		
+		.load_more_button{
+			grid-row: 4;
+			grid-column-end: 2;
+			grid-column-start: 2;
+			margin-top: 16px;
+		}
+		
+		.load_more_button button{
+			width: 100%;
+		}
+
+	</style>
+</head>	
+<body class="layout2">
+<span id="Overlay"></span>	
+<aside class="bottom_sheet">
+	<section class="aside_content">
+		
+		<section class="scroll_header">
+		<span class="font_subtile_1">Sidesheet</span>
+		 <button class="button_size_small icon">
+			   <span class="material-symbols-outlined">search</span>
+         </button>	
+		</section>
+		
+		<section class="aside_header">
+		
+		   <span class="font_heading_5">Sidesheet</span>
+		   <span class="font_body_2">Sidesheet sdsd sdsdsdsdsd sdsdsds dsdsdsd d sdsdsd sdsd sdsdsds voluptatem accusantium doloremque laudantium, totam rem aperiam</span>
+		
+		</section>
+		<section class="aside_body">
+			<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</p>
+				<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</p>
+				<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</p>
+		
+		</section>
+	</section>
+	<section class="aside_footer">
+		    <button class="button_size_large button_type_secondary">
+			   <span class="text">Dashboard</span>
+            </button>	
+		     <button class="button_size_large button_type_primary">
+			   <span class="text">Dashboard</span>
+            </button>
+	
+	</section>
+</aside>
+
+<header id="HeaderHorizontal" class="center">
+	<section id="ToolBar">
+	 <img src="img/FDIC_Horizontal.svg">
+	</section>
+	<section id="HeaderBar">
+		<div id="Logo"></div>
+		<div id="QuickActions">
+			<button class="button_size_regular icon">
+               <span class="material-symbols-outlined">search</span>
+            </button>
+			<button class="button_size_regular icon">
+               <span class="material-symbols-outlined">sms</span>
+            </button>
+			<button class="button_size_regular icon">
+               <span class="material-symbols-outlined">notifications</span>
+            </button>
+			<button class="button_size_regular icon">
+               <span class="material-symbols-outlined">person</span>
+            </button>
+		</div>
+	</section>
+	<section id="NavBar">
+		<div id="ButtonGrouping">
+			<button class="button_size_regular">
+               <span class="material-symbols-outlined">dashboard</span>
+			   <span class="text">Dashboard</span>
+            </button>
+			<button class="button_size_regular selected">
+		       <span class="material-symbols-outlined">account_balance</span>
+				<span class="text">Accounts</span>
+            </button>
+			<button class="button_size_regular">
+		       <span class="material-symbols-outlined">repeat</span>
+				<span class="text">Money Movement</span>			
+				<span class="dropdown_container">
+					<span class="dropdown">
+					
+						
+						
+						
+						<div class="drop_down_header">
+							<span>
+								<span class="font_heading_5">Money Movement</span>
+							</span>
+							<span>
+							</span>					
+						</div>
+						
+						
+						<div class="drop_down_content">
+							<ul>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+							</ul>
+							<ul>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+							</ul>
+							<ul>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+							</ul>										
+						</div>
+						
+						
+					</span>
+				</span>			
+		    </button>
+			<button class="button_size_regular">
+		       <span class="material-symbols-outlined">search</span>
+				<span class="text">Manage Cards</span>
+		    </button>
+			<button class="button_size_regular">
+		       <span class="material-symbols-outlined">settings</span>
+				<span class="text">Settings</span>
+		    </button>
+			<button class="button_size_regular">
+		       <span class="material-symbols-outlined">search</span>
+				<span class="text">More</span>
+		    </button>
+		</div>
+	</section>
+</header>	
+	
+	
+<header id="HeaderVertical">
+	<section id="HeaderBar">
+		<div id="Logo"></div>
+	</section>
+	<section id="NavBar">
+			<button class="button_size_large">
+               <span class="material-symbols-outlined">search</span>
+				<span class="text">Search</span>
+            </button>
+			<button class="button_size_large selected">
+               <span class="material-symbols-outlined">dashboard</span>
+				<span class="text">Dashboard</span>
+            </button>
+			<button class="button_size_large">
+		       <span class="material-symbols-outlined">account_balance</span>
+				<span class="text">Accounts</span>
+            </button>
+			<button class="button_size_large">
+		       <span class="material-symbols-outlined">repeat</span>
+				<span class="text">Money Movement</span>
+				<span class="material-symbols-outlined">chevron_right</span>
+				<span class="dropdown_container">
+					<span class="dropdown">		
+						
+						<div class="drop_down_header">
+							<span>
+								<span class="font_heading_3">Money Movement</span>
+							</span>
+							<span>
+							</span>					
+						</div>
+						
+						
+						<div class="drop_down_content">
+							<ul>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+							</ul>
+							<ul>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+							</ul>
+							<ul>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+								<li>
+									<span class="font_body_1">Money Movement</span>
+								    <span class="font_caption_2">Many ways for you to move money</span>
+								</li>
+							</ul>										
+						</div>
+						
+						
+					</span>
+				</span>
+		    </button>
+			<button class="button_size_large">
+		       <span class="material-symbols-outlined">credit_card</span>
+				<span class="text">Manage Cards</span>
+		    </button>
+			<button class="button_size_large">
+		       <span class="material-symbols-outlined">settings</span>
+				<span class="text">Settings</span>
+				<span class="material-symbols-outlined">chevron_right</span>
+		    </button>
+			
+			<span class="divider"></span>
+			
+			<button class="button_size_large">
+		       <span class="material-symbols-outlined">sms</span>Messages
+		    </button>
+			<button class="button_size_large">
+		       <span class="material-symbols-outlined">notifications</span>Notifications
+		    </button>
+			<button class="button_size_large">
+		       <span class="material-symbols-outlined">Person</span>Ty Griffin
+		    </button>
+			
+	</section>
+	
+	<section id="NavFooter">
+	   
+		<button class="button_size_large" style="display: none">
+			<span class="material-symbols-outlined">search</span>Search
+		</button>
+		<button class="button_size_large" style="display: none">
+			<span class="material-symbols-outlined">support_agent</span>Support
+		</button>
+		
+		<img id="FDIC" src="img/FDIC_Vertical.svg"/>
+	
+	</section>
+</header>
+	
+	
+<main>
+	<section id="Content">
+		
+		<section id="ContentHeader">
+			<div id="TilteBar">
+				<span class="avatar large" style="background-image: url('img/profile.png')"></span>
+			   <div class="leftside">  
+				<span class="font_heading_3">Welcome back, Ashley!</span>
+				 <span class="font_body_2">Last login was about 24hrs ago on a mobile device</span>
+			   </div>
+				<div class="rightside">
+				    <button class="button_size_small">
+						   <span class="material-symbols-outlined">edit</span>
+					       <span class="font_button">Dashboard</span>
+					 </button>
+					<button class="button_size_small icon">
+						   <span class="material-symbols-outlined">search</span>
+					 </button>
+				</div>
+			</div>
+			<div id="Tabs">
+				<a href="index.html" class="tab">
+					<span class="font_subtile_2">Dashboard</span>
+				    <span class="font_caption_2">Overview of your financials</span>
+				</a>
+				<a href="my_dashboard.html" class="tab">
+					<span class="font_subtile_2">My View</span>
+				    <span class="font_caption_2">Custom widgets and layouts</span>
+				</a>
+				<a href="dashboard_accounts.html" class="tab">
+					<span class="font_subtile_2">Accounts</span>
+				    <span class="font_caption_2">Transactions and activities</span>
+				</a>
+				<a href="dashboard_products.html" class="tab selected">
+					<span class="font_subtile_2">Financial Solutions</span>
+				    <span class="font_caption_2">Products based on how you bank</span>
+				</a>
+				
+				<a href="dashboard_service.html" class="tab">
+					<span class="font_subtile_2">Service Center</span>
+				    <span class="font_caption_2">What can we help you with</span>
+				</a>
+			</div>
+		</section>
+		
+		<section id="Widget">	
+			<section>
+				
+				<div id="Filter">
+					<span>
+					<input type="search" placeholder="Search financial solution" style="width:612px" >
+					<select>
+						<option>All Products</option>
+						<option>Checking</option>
+						<option>Savings</option>
+						<option>Credit</option>
+						<option>Loans</option>
+						<option>Invest</option>
+					</select>
+					</span>
+					<button class="button_size_xlarge  button_type_primary">
+						   <span class="material-symbols-outlined">add</span>
+					       <span class="font_button">Open New Account</span>
+					</button>
+					
+				</div>
+				
+				<span class="font_heading_3">Recommended for Ashley</span>
+				  <span class="font_body_2">Solutions based on your spending habits and financial goals.</span>
+				<br>
+				
+				<div id="RecommendedProductGrid">
+				
+				<span class="card product">
+					<span class="font_overline">Checking</span>
+					<span class="font_subtile_1">Power Plus Checking</span>
+					<span class="font_body_2">Maximize your earning power with up to 8.00% APY and ATM fee refunds</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small  button_type_primary">
+					       <span class="font_button">Open Account</span>
+					    </button>
+					</span>
+				</span>
+				
+				<span class="card product">
+					<span class="font_overline">Checking</span>
+					<span class="font_subtile_1">Simply Checking</span>
+					<span class="font_body_2">Keep it simple with no minimum balance requirements or monthly maintenance fees.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small  button_type_primary">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+					
+				<span class="card product">
+					<span class="font_overline">Checking</span>
+					<span class="font_subtile_1">Simply Checking</span>
+					<span class="font_body_2">Keep it simple with no minimum balance requirements or monthly maintenance fees.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small  button_type_primary">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+				
+					
+				</div>
+				
+				<br>
+				<span class="font_heading_3">Financial Solutions</span>
+				  <span class="font_body_2">Smart ways to keep your banking experience simple.</span>
+				<br>
+				
+				<div id="ProductGrid">
+				
+				<span class="card product">
+					<span class="font_overline">Checking</span>
+					<span class="font_subtile_1">Power Plus Checking</span>
+					<span class="font_body_2">Maximize your earning power with up to 8.00% APY and ATM fee refunds</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+				
+				<span class="card product">
+					<span class="font_overline">Checking</span>
+					<span class="font_subtile_1">Simply Checking</span>
+					<span class="font_body_2">Keep it simple with no minimum balance requirements or monthly maintenance fees.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+				
+				<span class="card product">
+					<span class="font_overline">Checking</span>
+					<span class="font_subtile_1">Go Checking</span>
+					<span class="font_body_2">Enjoy a free checking account, suitable for minors (13+) with no min balance.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small ">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>	
+				
+				<span class="card product">
+					<span class="font_overline">Savings</span>
+					<span class="font_subtile_1">Rainy Day Savings</span>
+					<span class="font_body_2">The more you save, the more you earn with up to 2.00% APY and 4 fee-free withdrawals per year.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+				
+				<span class="card product">
+					<span class="font_overline">Savings</span>
+					<span class="font_subtile_1">Holiday Savings</span>
+					<span class="font_body_2">Set aside funds throughout the year so you're ready when the holidays arrive.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+				
+				<span class="card product">
+					<span class="font_overline">Savings</span>
+					<span class="font_subtile_1">Miscellaneous Savings</span>
+					<span class="font_body_2">Set aside funds for your goals and dreams that you want to be able to track easily.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+					
+				<span class="card product">
+					<span class="font_overline">Credit Card</span>
+					<span class="font_subtile_1">Rewards Credit Card</span>
+					<span class="font_body_2">Choose the card that's best for you: Cash Rewards Visa, Travel Rewards Visa, Simply Visa.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+				
+				<span class="card product">
+					<span class="font_overline">Investment</span>
+					<span class="font_subtile_1">Platinum Money Market</span>
+					<span class="font_body_2">Earn high yields and maximize your savings potential with flexible access to your money.</span>
+					<span class="button_grouping">
+					
+					    <button class="button_size_small">
+					       <span class="font_button">View Details</span>
+					    </button>
+						
+						<button class="button_size_small">
+					       <span class="font_button">Open Account</span>
+					 </button>
+					</span>
+				</span>
+					
+				<span class="load_more_button">
+					<button class="button_size_small">
+					       <span class="font_button">Load More Solutions</span>
+					 </button>
+				</span>
+				
+					
+				
+					
+				
+					
+				</div>		
+				
+			</section>			
+		</section>
+	
+	</section>
+</main>
+
+<footer>
+	<section id="FooterContent">
+	
+		<div id="FoooterLeft">
+			<span class="links">
+				<a href="#">Home</a>
+				<a href="#">Online Banking</a>
+				<a href="#">Online Banking</a>
+				<a href="#">Terms and Conditions</a>
+				<a href="#">Security Recommendations</a>
+				<a href="#">Fraud Prevention</a>
+				<a href="#">Financial Calculators</a>
+				<a href="#">Locations and Hours</a>
+			</span>
+		    <span>CMS footer content will be placed here.<br>Set up this content with a CMS Footer Message.<br>Copytight 2026. All rights reserved.</span>
+		</div>
+		<div id="FoooterRight">
+			<span>MLS Number:283898 Routing Number: 123456789</span>
+		    <span>1234 Parkway Drive<br>Dallas, TX 75024<br>(555) 555-5555</span>
+		</div>
+	
+	</section>
+</footer>
+	
+
+</body>	
+</html>
